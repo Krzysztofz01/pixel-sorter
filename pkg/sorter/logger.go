@@ -3,27 +3,27 @@ package sorter
 // Logger that is able to send log messages from the sorter instance
 type SorterLogger interface {
 	// Log a message with a given format with the Debug log level
-	Debugf(format string, args ...interface{})
+	Debugf(format string, args ...any)
 
 	// Log a message with a given format with the Info log level
-	Infof(format string, args ...interface{})
+	Infof(format string, args ...any)
 
 	// Log a message with a given format with the Warning log level
-	Warnf(format string, args ...interface{})
+	Warnf(format string, args ...any)
 
 	// Log a message with a given format with the Error log level
-	Errorf(format string, args ...interface{})
+	Errorf(format string, args ...any)
 }
 
-type discardLogger struct{}
+type discardSorterLogger struct{}
 
-func (dl *discardLogger) Debugf(_ string, _ ...interface{}) {}
-func (dl *discardLogger) Infof(_ string, _ ...interface{})  {}
-func (dl *discardLogger) Warnf(_ string, _ ...interface{})  {}
-func (dl *discardLogger) Errorf(_ string, _ ...interface{}) {}
+func (dl *discardSorterLogger) Debugf(_ string, _ ...any) {}
+func (dl *discardSorterLogger) Infof(_ string, _ ...any)  {}
+func (dl *discardSorterLogger) Warnf(_ string, _ ...any)  {}
+func (dl *discardSorterLogger) Errorf(_ string, _ ...any) {}
 
 // Create a new sorter logger instance. The logs are not written anywhere. This logger can be used
-// for mocking purposes or as a subsitute for a provided nil reference logger
-func getDiscardLogger() SorterLogger {
-	return new(discardLogger)
+// for mocking purposes or as a substitute for a provided nil reference logger
+func getDiscardSorterLogger() SorterLogger {
+	return new(discardSorterLogger)
 }

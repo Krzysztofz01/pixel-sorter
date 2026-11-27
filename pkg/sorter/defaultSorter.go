@@ -42,7 +42,7 @@ func CreateSorter(image image.Image, mask image.Image, logger SorterLogger, opti
 	}
 
 	if logger == nil {
-		sorter.logger = getDiscardLogger()
+		sorter.logger = getDiscardSorterLogger()
 	} else {
 		sorter.logger = logger
 	}

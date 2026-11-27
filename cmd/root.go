@@ -2,16 +2,14 @@ package cmd
 
 import (
 	"fmt"
-	"os"
 	"path/filepath"
 	"strings"
-	"time"
 
+	"github.com/spf13/cobra"
+
+	"github.com/Krzysztofz01/pixel-sorter/log"
 	"github.com/Krzysztofz01/pixel-sorter/pkg/sorter"
 	"github.com/Krzysztofz01/pixel-sorter/pkg/utils"
-	nestedFormatter "github.com/antonfisher/nested-logrus-formatter"
-	"github.com/sirupsen/logrus"
-	"github.com/spf13/cobra"
 )
 
 var (
@@ -36,8 +34,7 @@ var (
 )
 
 var (
-	Logger       *logrus.Logger
-	LocalLogger  *logrus.Entry
+	LocalLogger  log.Logger
 	SorterLogger sorter.SorterLogger
 )
 
@@ -50,9 +47,7 @@ var rootCmd = &cobra.Command{
 }
 
 func init() {
-	Logger = CreateLogger()
-	LocalLogger = CreateLocalLogger(Logger)
-	SorterLogger = CreateSorterLogger(Logger)
+	LocalLogger, SorterLogger = initializeLoggers(false)
 
 	rootCmd.CompletionOptions.DisableDefaultCmd = true
 
@@ -102,11 +97,7 @@ func init() {
 // Helper function used to validate and apply flag values into the sorter options struct
 func parseCommonOptions() (*sorter.SorterOptions, error) {
 	if FlagVerboseLogging {
-		Logger.SetLevel(logrus.DebugLevel)
-		Logger.SetReportCaller(true)
-
-		LocalLogger = CreateLocalLogger(Logger)
-		SorterLogger = CreateSorterLogger(Logger)
+		LocalLogger, SorterLogger = initializeLoggers(true)
 	}
 
 	if len(FlagInputMediaFilePath) == 0 {
@@ -252,81 +243,27 @@ func determineFileExtension(path string, extensions []string) (string, bool) {
 	return "", false
 }
 
+func initializeLoggers(verbose bool) (log.Logger, sorter.SorterLogger) {
+	localLogger, err := log.CreateLogger(verbose)
+	if err != nil {
+		panic(err)
+	}
+
+	sorterLogger, err := log.CreateSorterLogger(verbose)
+	if err != nil {
+		panic(err)
+	}
+
+	return localLogger, sorterLogger
+}
+
 // Function used to execute the program (root command)
-func Execute(args []string) {
+func Execute(args []string) int {
 	rootCmd.SetArgs(args)
 	if err := rootCmd.Execute(); err != nil {
 		LocalLogger.Fatalf("Pixel sorting fatal failure: %s", err)
-		os.Exit(1)
-	}
-}
-
-// Create a new instance of the logger
-func CreateLogger() *logrus.Logger {
-	formatter := &nestedFormatter.Formatter{
-		TimestampFormat:  time.RFC3339Nano,
-		HideKeys:         true,
-		NoColors:         false,
-		NoFieldsColors:   false,
-		NoFieldsSpace:    false,
-		ShowFullLevel:    false,
-		NoUppercaseLevel: false,
-		TrimMessages:     false,
-		CallerFirst:      false,
+		return 1
 	}
 
-	return &logrus.Logger{
-		Out:          os.Stdout,
-		Formatter:    formatter,
-		ReportCaller: false,
-		Level:        logrus.InfoLevel,
-	}
-}
-
-// Create a new prefixed logger entry instance
-func CreateLocalLogger(logger *logrus.Logger) *logrus.Entry {
-	return logger.WithField("prefix", "pixel-sorter-cli")
-}
-
-// Create a new prefixed sorter logger instance
-func CreateSorterLogger(logger *logrus.Logger) sorter.SorterLogger {
-	return &sorterLogger{
-		logger: logger.WithField("prefix", "pixel-sorter"),
-	}
-}
-
-type sorterLogger struct {
-	logger *logrus.Entry
-}
-
-func (sl *sorterLogger) Debugf(format string, args ...interface{}) {
-	if len(args) == 0 {
-		sl.logger.Debugln(format)
-	} else {
-		sl.logger.Debugf(format, args...)
-	}
-}
-
-func (sl *sorterLogger) Infof(format string, args ...interface{}) {
-	if len(args) == 0 {
-		sl.logger.Infoln(format)
-	} else {
-		sl.logger.Infof(format, args...)
-	}
-}
-
-func (sl *sorterLogger) Warnf(format string, args ...interface{}) {
-	if len(args) == 0 {
-		sl.logger.Warningln(format)
-	} else {
-		sl.logger.Warningf(format, args...)
-	}
-}
-
-func (sl *sorterLogger) Errorf(format string, args ...interface{}) {
-	if len(args) == 0 {
-		sl.logger.Errorln(format)
-	} else {
-		sl.logger.Errorf(format, args...)
-	}
+	return 0
 }

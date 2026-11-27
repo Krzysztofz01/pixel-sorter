@@ -5,9 +5,10 @@ import (
 	"image"
 	"time"
 
+	"github.com/spf13/cobra"
+
 	"github.com/Krzysztofz01/pixel-sorter/pkg/sorter"
 	"github.com/Krzysztofz01/pixel-sorter/pkg/utils"
-	"github.com/spf13/cobra"
 )
 
 var imageCmd = &cobra.Command{
@@ -16,7 +17,7 @@ var imageCmd = &cobra.Command{
 	Long:  "Perform a pixel sorting operation on the specified image file.",
 
 	RunE: func(cmd *cobra.Command, args []string) error {
-		LocalLogger.Info("Starting the image pixel sorting.")
+		LocalLogger.Infof("Starting the image pixel sorting.")
 		commandExecTime := time.Now()
 
 		options, err := parseCommonOptions()

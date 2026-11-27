@@ -1,6 +1,5 @@
 # Pixel-Sorter
 [![Go Reference](https://pkg.go.dev/badge/github.com/Krzysztofz01/pixel-sorter.svg)](https://pkg.go.dev/github.com/Krzysztofz01/pixel-sorter)
-[![Go Report Card](https://goreportcard.com/badge/github.com/Krzysztofz01/pixel-sorter)](https://goreportcard.com/report/github.com/Krzysztofz01/pixel-sorter)
 ![GitHub](https://img.shields.io/github/license/Krzysztofz01/pixel-sorter)
 ![GitHub release (latest by date including pre-releases)](https://img.shields.io/github/v/release/Krzysztofz01/pixel-sorter?include_prereleases)
 ![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/Krzysztofz01/pixel-sorter)
@@ -13,7 +12,7 @@ There are two crucial stages in the sorting process, the first of which is the d
 Required software:
 - **[git](https://git-scm.com/)** - to download the source code from the repository
 - **[task](https://taskfile.dev/)** - task is used as the main build tool
-- **[go (version: 1.19+)](https://go.dev/)** - to build the source code locally
+- **[go (version: 1.26+)](https://go.dev/)** - to build the source code locally
 
 
 Installation (Linux, Windows and MacOS):
