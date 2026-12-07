@@ -10,6 +10,56 @@ import (
 	"github.com/Krzysztofz01/pixel-sorter/pkg/utils"
 )
 
+func performSortingCycles(src, dst *image.RGBA, mask Mask, options *SorterOptions, ctx context.Context) error {
+	var err error
+	for c := 0; c < options.Cycles; c += 1 {
+		switch options.SortOrder {
+		case SortVertical:
+			{
+				if err = performParallelColumnSorting(src, dst, mask, options, ctx); err != nil {
+					return fmt.Errorf("sorter: failed to perform the vertical column sort: %w", err)
+				}
+			}
+		case SortHorizontal:
+			{
+				if err = performParallelRowSorting(src, dst, mask, options, ctx); err != nil {
+					return fmt.Errorf("sorter: failed to perform the horizontal row sort: %w", err)
+				}
+			}
+		case SortVerticalAndHorizontal:
+			{
+				if err = performParallelColumnSorting(src, dst, mask, options, ctx); err != nil {
+					return fmt.Errorf("sorter: failed to perform the vertical column sort: %w", err)
+				}
+
+				copy(src.Pix, dst.Pix)
+
+				if err = performParallelRowSorting(src, dst, mask, options, ctx); err != nil {
+					return fmt.Errorf("sorter: failed to perform the horizontal row sort: %w", err)
+				}
+			}
+		case SortHorizontalAndVertical:
+			{
+				if err = performParallelRowSorting(src, dst, mask, options, ctx); err != nil {
+					return fmt.Errorf("sorter: failed to perform the horizontal row sort: %w", err)
+				}
+
+				copy(src.Pix, dst.Pix)
+
+				if err = performParallelColumnSorting(src, dst, mask, options, ctx); err != nil {
+					return fmt.Errorf("sorter: failed to perform the vertical column sort: %w", err)
+				}
+			}
+		}
+
+		if options.Cycles > 1 {
+			copy(src.Pix, dst.Pix)
+		}
+	}
+
+	return nil
+}
+
 // Function used to iterate over image rows in parallel and invoking the image strip sorting on each row.
 func performParallelRowSorting(src, dst *image.RGBA, mask Mask, options *SorterOptions, ctx context.Context) error {
 	width := src.Bounds().Dx()
