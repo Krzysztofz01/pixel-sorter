@@ -6,6 +6,7 @@ import (
 	"image"
 
 	"github.com/Krzysztofz01/pimit"
+
 	"github.com/Krzysztofz01/pixel-sorter/pkg/utils"
 )
 
@@ -40,10 +41,10 @@ func CreateMaskFromNrgba(i *image.NRGBA) (Mask, error) {
 		isEmpty:    false,
 	}
 
-	errt := utils.NewErrorTrap()
+	et := &utils.ErrorTrap{}
 	pimit.ParallelNrgbaRead(i, func(x, y int, r, g, b, a uint8) {
 		if r != g || r != b || g != b {
-			errt.Set(fmt.Errorf("mask: the mask image contains a invalid color at x=%d y=%d", x, y))
+			et.Set(fmt.Errorf("mask: the mask image contains a invalid color at x=%d y=%d", x, y))
 			return
 		}
 
@@ -51,8 +52,8 @@ func CreateMaskFromNrgba(i *image.NRGBA) (Mask, error) {
 		mask.maskBuffer[index] = r
 	})
 
-	if errt.IsSet() {
-		return nil, errt.Err()
+	if et.IsSet() {
+		return nil, et.Error()
 	}
 
 	return mask, nil
@@ -69,10 +70,10 @@ func CreateMaskFromRgba(i *image.RGBA) (Mask, error) {
 		isEmpty:    false,
 	}
 
-	errt := utils.NewErrorTrap()
+	et := &utils.ErrorTrap{}
 	pimit.ParallelRgbaRead(i, func(x, y int, r, g, b, a uint8) {
 		if r != g || r != b || g != b {
-			errt.Set(fmt.Errorf("mask: the mask image contains a invalid color at x=%d y=%d", x, y))
+			et.Set(fmt.Errorf("mask: the mask image contains a invalid color at x=%d y=%d", x, y))
 			return
 		}
 
@@ -80,8 +81,8 @@ func CreateMaskFromRgba(i *image.RGBA) (Mask, error) {
 		mask.maskBuffer[index] = r
 	})
 
-	if errt.IsSet() {
-		return nil, errt.Err()
+	if et.IsSet() {
+		return nil, et.Error()
 	}
 
 	return mask, nil

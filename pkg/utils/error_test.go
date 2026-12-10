@@ -8,20 +8,20 @@ import (
 )
 
 func TestNewErrorTrapShouldCreateNewInstane(t *testing.T) {
-	errt := NewErrorTrap()
+	errt := &ErrorTrap{}
 
 	assert.NotNil(t, errt)
-	assert.Nil(t, errt.Err())
+	assert.Nil(t, errt.Error())
 }
 
 func TestNewErrorTrapShouldTrapFirstErrorOccurence(t *testing.T) {
-	err1 := errors.New("pimt: first error")
-	err2 := errors.New("pimit: second error")
+	err1 := errors.New("sorter: first error")
+	err2 := errors.New("sorter: second error")
 
-	errt := NewErrorTrap()
+	errt := &ErrorTrap{}
 
 	assert.NotNil(t, errt)
-	assert.Nil(t, errt.Err())
+	assert.Nil(t, errt.Error())
 	assert.False(t, errt.IsSet())
 
 	errt.Set(err1)
@@ -31,5 +31,5 @@ func TestNewErrorTrapShouldTrapFirstErrorOccurence(t *testing.T) {
 	errt.Set(err2)
 
 	assert.True(t, errt.IsSet())
-	assert.Equal(t, err1, errt.Err())
+	assert.Equal(t, err1, errt.Error())
 }
