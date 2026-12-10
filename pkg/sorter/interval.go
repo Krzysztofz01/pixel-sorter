@@ -11,7 +11,7 @@ import (
 )
 
 const (
-	defaultIntervalCapacity = 75
+	defaultIntervalCapacity int = 2 << 7
 )
 
 // Collection of image vertical or horizontal pixel neighbours with a propererty meeting some ceratin requirements
@@ -269,7 +269,8 @@ func (interval *genericInterval[T]) SortToBuffer(direction SortDirection, painti
 					}
 
 					b := interval.items[0]
-					bLerp := utils.Lerp(float64(a.weight), float64(c.weight), 0.5)
+
+					bLerp := 0.5 * float64(a.weight+c.weight)
 					bDelta := math.Inf(1)
 
 					for _, item := range interval.items {

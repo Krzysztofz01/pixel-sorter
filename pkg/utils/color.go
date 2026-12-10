@@ -18,7 +18,7 @@ const (
 func NrgbaToGrayscaleComponent(c color.NRGBA) int {
 	y := int((float64(c.R) * 0.299) + (float64(c.G) * 0.587) + (float64(c.B) * 0.114))
 
-	return ClampInt(0, y, 255)
+	return max(0, min(255, y))
 }
 
 // Convert the color.RGBA struct tu individual RGB components represented as floating point numbers in range from 0.0 to 1.0
@@ -34,28 +34,27 @@ func RgbaToNormalizedComponents(c color.RGBA) (float64, float64, float64) {
 // in percentage (0.0-1.0)
 func RgbaToHsla(c color.RGBA) (int, float64, float64, float64) {
 	rNorm, gNorm, bNorm := RgbaToNormalizedComponents(c)
+	aNorm := float64(c.A) / 255.0
 
-	alpha := float64(c.A) / 255.0
+	rgbMin := min(rNorm, gNorm, bNorm)
+	rgbMax := max(rNorm, gNorm, bNorm)
+	delta := rgbMax - rgbMin
 
-	min := Min3Float64(rNorm, gNorm, bNorm)
-	max := Max3Float64(rNorm, gNorm, bNorm)
-	delta := max - min
-
-	lightness := (max + min) / 2.0
+	lightness := (rgbMax + rgbMin) / 2.0
 	saturation := 0.0
 	hue := 0
 
 	if delta != 0.0 {
 		if lightness <= 0.5 {
-			saturation = delta / (max + min)
+			saturation = delta / (rgbMax + rgbMin)
 		} else {
-			saturation = delta / (2.0 - max - min)
+			saturation = delta / (2.0 - rgbMax - rgbMin)
 		}
 
 		hueNorm := 0.0
-		if max == rNorm {
+		if rgbMax == rNorm {
 			hueNorm = ((gNorm - bNorm) / 6.0) / delta
-		} else if max == gNorm {
+		} else if rgbMax == gNorm {
 			hueNorm = (1.0 / 3.0) + ((bNorm-rNorm)/6.0)/delta
 		} else {
 			hueNorm = (2.0 / 3.0) + ((rNorm-gNorm)/6.0)/delta
@@ -72,7 +71,7 @@ func RgbaToHsla(c color.RGBA) (int, float64, float64, float64) {
 		hue = int(math.Round(hueNorm * 360))
 	}
 
-	return hue, saturation, lightness, alpha
+	return hue, saturation, lightness, aNorm
 }
 
 // Perform blending of two color.NRGBA colors according to a given blending mode
@@ -81,17 +80,17 @@ func BlendNrgba(a, b color.NRGBA, mode BlendingMode) color.NRGBA {
 	switch mode {
 	case LightenOnly:
 		{
-			r := Max2Uint8(a.R, b.R)
-			g := Max2Uint8(a.G, b.G)
-			b := Max2Uint8(a.B, b.B)
+			r := max(a.R, b.R)
+			g := max(a.G, b.G)
+			b := max(a.B, b.B)
 
 			return color.NRGBA{r, g, b, 0xff}
 		}
 	case DarkenOnly:
 		{
-			r := Min2Uint8(a.R, b.R)
-			g := Min2Uint8(a.G, b.G)
-			b := Min2Uint8(a.B, b.B)
+			r := min(a.R, b.R)
+			g := min(a.G, b.G)
+			b := min(a.B, b.B)
 
 			return color.NRGBA{r, g, b, 0xff}
 		}
@@ -102,15 +101,14 @@ func BlendNrgba(a, b color.NRGBA, mode BlendingMode) color.NRGBA {
 
 // Performa a linear interpolation between two color.RGBA colors and return the interpolated color for the given t point
 func InterpolateRgba(a, b color.RGBA, t float64) color.RGBA {
-	rLerp := Lerp(float64(a.R), float64(b.R), t)
-	gLerp := Lerp(float64(a.G), float64(b.G), t)
-	bLerp := Lerp(float64(a.B), float64(b.B), t)
-	aLerp := Lerp(float64(a.A), float64(b.A), t)
+	if !(t >= 0.0 || t <= 1.0) {
+		panic("math-utils: the interpolated function argument must be between 0.0 and 1.0")
+	}
 
 	return color.RGBA{
-		R: uint8(rLerp),
-		G: uint8(gLerp),
-		B: uint8(bLerp),
-		A: uint8(aLerp),
+		R: uint8((1.0-t)*float64(a.R) + t*float64(b.R)),
+		G: uint8((1.0-t)*float64(a.G) + t*float64(b.G)),
+		B: uint8((1.0-t)*float64(a.B) + t*float64(b.B)),
+		A: uint8((1.0-t)*float64(a.A) + t*float64(b.A)),
 	}
 }

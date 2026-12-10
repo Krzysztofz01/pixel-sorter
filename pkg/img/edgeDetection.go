@@ -10,6 +10,7 @@ import (
 
 	"github.com/Krzysztofz01/imaging"
 	"github.com/Krzysztofz01/pimit"
+
 	"github.com/Krzysztofz01/pixel-sorter/pkg/utils"
 )
 
@@ -133,7 +134,7 @@ func createGradientMapImage(i *image.NRGBA, g [][]gradientPoint) (*image.NRGBA, 
 	outputImage := newWhiteNRGBA(image.Rect(0, 0, width, height))
 	pimit.ParallelReadWrite(outputImage, func(xIndex, yIndex int, _ color.Color) color.Color {
 		magnitude := g[xIndex][yIndex].magnitude
-		colorValue := uint8(utils.ClampFloat64(0, magnitude, 255))
+		colorValue := uint8(max(0.0, min(magnitude, 255.0)))
 
 		return color.Gray{Y: colorValue}
 	})
@@ -153,7 +154,7 @@ func performNonMaxSuppresion(i *image.NRGBA, g [][]gradientPoint) (*image.NRGBA,
 	outputImage := newWhiteNRGBA(image.Rect(0, 0, width, height))
 	pimit.ParallelReadWrite(outputImage, func(xIndex, yIndex int, _ color.Color) color.Color {
 		magnitude := g[xIndex][yIndex].magnitude
-		colorValue := uint8(utils.ClampFloat64(0, magnitude, 255))
+		colorValue := uint8(max(0.0, min(magnitude, 255.0)))
 
 		if xIndex == 0 || xIndex == width-1 || yIndex == 0 || yIndex == height-1 {
 			return color.Gray{Y: colorValue}
