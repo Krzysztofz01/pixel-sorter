@@ -13,6 +13,8 @@ import (
 
 // Convert a image represented by image.Image to a NRGBA image. If the underlying type is already NRGBA a reference to the
 // original input will be returned, otherwis a copy will be created.
+//
+// Deprecated: The implementation is being moved to new RGBA based utils
 func ImageToNrgbaImage(i image.Image) *image.NRGBA {
 	switch i0 := i.(type) {
 	case *image.NRGBA:
@@ -29,6 +31,8 @@ func ImageToNrgbaImage(i image.Image) *image.NRGBA {
 
 // Convert a image represented by image.Image to a RGBA image. If the underlying type is already RGBA a reference to the
 // original input will be returned, otherwis a copy will be created.
+//
+// Deprecated: The implementation is being moved to new RGBA based utils
 func ImageToRgbaImage(i image.Image) *image.RGBA {
 	switch i0 := i.(type) {
 	case *image.RGBA:
@@ -44,6 +48,8 @@ func ImageToRgbaImage(i image.Image) *image.RGBA {
 }
 
 // Get a copy of the provided image.NRGBA image. This function will panic if the provided image pointer is nil.
+//
+// Deprecated: The implementation is being moved to new RGBA based utils
 func GetImageCopyNrgba(i *image.NRGBA) *image.NRGBA {
 	if i == nil {
 		panic("image-utils: can not create a copy of a nil nrgba image")
@@ -59,6 +65,8 @@ func GetImageCopyNrgba(i *image.NRGBA) *image.NRGBA {
 }
 
 // Get a copy of the provided image.RGBA image. This function will panic if the provided image pointer is nil.
+//
+// Deprecated: The implementation is being moved to new RGBA based utils
 func GetImageCopyRgba(i *image.RGBA) *image.RGBA {
 	if i == nil {
 		panic("image-utils: can not create a copy of a nil rgba image")
@@ -74,6 +82,8 @@ func GetImageCopyRgba(i *image.RGBA) *image.RGBA {
 }
 
 // Invert the colors (negative-effect) of the given NRGBA image.
+//
+// Deprecated: The implementation is being moved to new RGBA based utils
 func InvertImageNrgba(i *image.NRGBA) *image.NRGBA {
 	if i == nil {
 		panic("image-utils: can not invert nil image")
@@ -85,6 +95,8 @@ func InvertImageNrgba(i *image.NRGBA) *image.NRGBA {
 }
 
 // Rotate the NRGBA image counter-clockwise by a given angle.
+//
+// Deprecated: The implementation is being moved to new RGBA based utils
 func RotateImageNrgba(i *image.NRGBA, angle int) *image.NRGBA {
 	if i == nil {
 		panic("image-utils: can not perform rotation on a nil image")
@@ -100,6 +112,8 @@ func RotateImageNrgba(i *image.NRGBA, angle int) *image.NRGBA {
 
 // Rotate the NRGBA image counter-clockwise by a given angle and expose a function that can be used
 // to rotate the image back to its previous state and remove excess workspace transparency.
+//
+// Deprecated: The implementation is being moved to new RGBA based utils
 func RotateImageWithRevertNrgba(i *image.NRGBA, angle int) (*image.NRGBA, func(*image.NRGBA) *image.NRGBA) {
 	if i == nil {
 		panic("image-utils: can not perform rotation on a nil image")
@@ -162,6 +176,8 @@ func trimImageTransparentWorkspaceNrgba(withWorkspace *image.NRGBA, original ima
 }
 
 // Function used to scale a NRGBA image down according to given percentage parameter (Value from 0.0 to 1.0).
+//
+// Deprecated: The implementation is being moved to new RGBA based utils
 func ScaleImageNrgba(i *image.NRGBA, percentage float64) (*image.NRGBA, error) {
 	if percentage <= 0.0 || percentage > 1.0 {
 		return nil, errors.New("image-utils: invalid downscale percentage specified")
@@ -179,6 +195,8 @@ func ScaleImageNrgba(i *image.NRGBA, percentage float64) (*image.NRGBA, error) {
 }
 
 // Blend two NRGBA images using a given blending mode into a new image.
+//
+// Deprecated: The implementation is being moved to new RGBA based utils
 func BlendImagesNrgba(a, b *image.NRGBA, mode BlendingMode) (*image.NRGBA, error) {
 	if a == nil || b == nil {
 		panic("image-utils: can not perform blending if one of the images is nil")
@@ -202,6 +220,8 @@ func BlendImagesNrgba(a, b *image.NRGBA, mode BlendingMode) (*image.NRGBA, error
 }
 
 // Create a RGBA color-space copy of an image represented in the NRGBA color-space.
+//
+// Deprecated: The implementation is being moved to new RGBA based utils
 func NrgbaToRgbaImage(i *image.NRGBA) *image.RGBA {
 	width := i.Bounds().Dx()
 	height := i.Bounds().Dy()
@@ -226,6 +246,8 @@ func NrgbaToRgbaImage(i *image.NRGBA) *image.RGBA {
 
 // Create a NRGBA color-space copy of an image represented in the RGBA color-space.
 // TODO: Reimplement this function using the pimit parallelization
+//
+// Deprecated: The implementation is being moved to new RGBA based utils
 func RgbaToNrgbaImage(i *image.RGBA) *image.NRGBA {
 	width := i.Bounds().Dx()
 	height := i.Bounds().Dy()
@@ -236,6 +258,8 @@ func RgbaToNrgbaImage(i *image.RGBA) *image.NRGBA {
 }
 
 // Create a grayscale version of the provided NRGBA color-space image.
+//
+// Deprecated: The implementation is being moved to new RGBA based utils
 func GrayscaleNrgba(i *image.NRGBA) *image.NRGBA {
 	return pimit.ParallelNrgbaReadWriteNew(i, func(x, y int, r, g, b, a uint8) (uint8, uint8, uint8, uint8) {
 		gray := uint8((float64(r) * 0.299) + (float64(g) * 0.587) + (float64(b) * 0.114))

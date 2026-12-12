@@ -25,25 +25,17 @@ type nrgbaSorter struct {
 func CreateSorter(img, mask image.Image, logger SorterLogger, options *SorterOptions) (Sorter, error) {
 	var i *image.NRGBA = nil
 	if img != nil {
-		i = utils.ImageToNrgbaImage(img)
+		i = utils.ToNRGBA(img)
+	} else {
+		return nil, fmt.Errorf("sorter: can not create a sorter with the provided nil image")
 	}
 
 	var m *image.NRGBA = nil
 	if mask != nil {
-		m = utils.ImageToNrgbaImage(mask)
+		m = utils.ToNRGBA(mask)
 	}
 
-	return CreateSorterNRGBA(i, m, logger, options)
-}
-
-// Create a new image sorter instance by providing the image to be sorted and optional parameters such as mask image
-// logger instance and custom sorter options. This function will return a new sorter instance or a error.
-func CreateSorterNRGBA(image, mask *image.NRGBA, logger SorterLogger, options *SorterOptions) (Sorter, error) {
-	if image == nil {
-		return nil, fmt.Errorf("sorter: can not create a sorter with the provided nil image")
-	}
-
-	if mask != nil && image.Bounds() != mask.Bounds() {
+	if m != nil && i.Bounds() != m.Bounds() {
 		return nil, fmt.Errorf("sorter: can not create a sorter for a image and mask with bounds that are not matching")
 	}
 
@@ -67,12 +59,28 @@ func CreateSorterNRGBA(image, mask *image.NRGBA, logger SorterLogger, options *S
 	}
 
 	return &nrgbaSorter{
-		image:     image,
-		maskImage: mask,
+		image:     i,
+		maskImage: m,
 		mask:      nil,
 		logger:    l,
 		options:   o,
 	}, nil
+}
+
+// Create a new image sorter instance by providing the image to be sorted and optional parameters such as mask image
+// logger instance and custom sorter options. This function will return a new sorter instance or a error.
+func CreateSorterNRGBA(img, mask *image.NRGBA, logger SorterLogger, options *SorterOptions) (Sorter, error) {
+	var i *image.RGBA = nil
+	if img != nil {
+		i = utils.ToRGBA(img)
+	}
+
+	var m *image.RGBA = nil
+	if mask != nil {
+		m = utils.ToRGBA(mask)
+	}
+
+	return CreateSorterRGBA(i, m, logger, options)
 }
 
 func (sorter *nrgbaSorter) Sort(sortContext context.Context) (image.Image, error) {
@@ -164,7 +172,7 @@ func (sorter *nrgbaSorter) Sort(sortContext context.Context) (image.Image, error
 	case BlendingNone:
 		break
 	default:
-		panic("sorter: invalid blending mode specified")
+		return nil, fmt.Errorf("sorter: unsupported blending mode specified")
 	}
 
 	sorter.logger.Debugf("Pixel sorting took: %s.", time.Since(sortingExecTime))
