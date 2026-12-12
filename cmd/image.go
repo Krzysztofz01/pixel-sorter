@@ -49,7 +49,7 @@ var imageCmd = &cobra.Command{
 			return err
 		}
 
-		sortedImage, err := sorter.Sort()
+		sortedImage, err := sorter.Sort(cmd.Context())
 		if err != nil {
 			return err
 		}

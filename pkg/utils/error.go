@@ -1,42 +1,34 @@
 package utils
 
-import "sync"
+import (
+	"sync/atomic"
+)
 
-type errorTrap struct {
-	err error
-	mu  sync.RWMutex
+// ErrorTrap is a atomic error trap which can be used to capture the first error across multiple goroutines.
+type ErrorTrap struct {
+	p atomic.Pointer[error]
 }
 
-// Create a new atomic error trap which can be used to capture the first error accross multiple goroutines.
-func NewErrorTrap() *errorTrap {
-	return &errorTrap{
-		err: nil,
-		mu:  sync.RWMutex{},
+// Set sets the error value. If an error has been already set the new value will be discarded.
+func (et *ErrorTrap) Set(err error) bool {
+	if err == nil || et.p.Load() != nil {
+		return false
 	}
+
+	e := err
+	return et.p.CompareAndSwap(nil, &e)
 }
 
-// Set the error value. If an error has been already set the new value will be discarded.
-func (et *errorTrap) Set(err error) {
-	et.mu.Lock()
-	defer et.mu.Unlock()
+// IsSet checks whether an error has been set.
+func (et *ErrorTrap) IsSet() bool {
+	return et.p.Load() != nil
+}
 
-	if err != nil && et.err == nil {
-		et.err = err
+// Error returns the captured error
+func (et *ErrorTrap) Error() error {
+	if p := et.p.Load(); p != nil {
+		return *p
 	}
-}
 
-// Check whether an error has been set.
-func (et *errorTrap) IsSet() bool {
-	et.mu.RLock()
-	defer et.mu.RUnlock()
-
-	return et.err != nil
-}
-
-// Access the error value
-func (et *errorTrap) Err() error {
-	et.mu.RLock()
-	defer et.mu.RUnlock()
-
-	return et.err
+	return nil
 }

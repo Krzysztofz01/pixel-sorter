@@ -6,7 +6,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "--help"
@@ -17,7 +17,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -58,7 +58,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -103,7 +103,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -144,7 +144,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -185,7 +185,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -226,7 +226,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -267,7 +267,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -308,7 +308,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -349,7 +349,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -390,7 +390,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -431,7 +431,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -472,7 +472,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -513,7 +513,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -554,7 +554,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -595,7 +595,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -638,7 +638,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -679,7 +679,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -720,7 +720,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -759,7 +759,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -798,7 +798,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -839,7 +839,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",
@@ -880,7 +880,7 @@
             "type": "go",
             "request": "launch",
             "mode": "debug",
-            "program": "${workspaceFolder}/cli",
+            "program": "${workspaceFolder}",
             "console": "integratedTerminal",
             "args": [
                 "image",

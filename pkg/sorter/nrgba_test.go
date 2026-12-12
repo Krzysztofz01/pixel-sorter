@@ -1,6 +1,7 @@
 package sorter
 
 import (
+	"context"
 	"image"
 	"image/color"
 	"testing"
@@ -20,17 +21,18 @@ func TestDefaultSorterSortingCancellationShouldBreakTheSorting(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
 	sortingGoroutine := func() {
-		result, err := sorter.Sort()
+		result, err := sorter.Sort(ctx)
 
 		assert.Nil(t, result)
 		assert.ErrorIs(t, err, ErrSortingCancellation)
 	}
 
 	cancellationGoroutine := func() {
-		assert.True(t, sorter.CancelSort())
-
-		assert.False(t, sorter.CancelSort())
+		cancel()
 	}
 
 	go sortingGoroutine()
@@ -48,7 +50,7 @@ func TestDefaultOptionsAndSortDeterminantBrightness(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -65,7 +67,7 @@ func TestDefaultOptionsAndSortDeterminantHue(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -82,7 +84,7 @@ func TestDefaultOptionsAndSortDeterminantSaturation(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -99,7 +101,7 @@ func TestDefaultOptionsAndSortDeterminantAbsoluteColor(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -116,7 +118,7 @@ func TestDefaultOptionsAndSortDeterminantRedChannel(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -133,7 +135,7 @@ func TestDefaultOptionsAndSortDeterminantGreenChannel(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -150,7 +152,7 @@ func TestDefaultOptionsAndSortDeterminantBlueChannel(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -167,7 +169,7 @@ func TestDefaultOptionsAndAngle45Degrees(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -184,7 +186,7 @@ func TestDefaultOptionsAndCycles3(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -201,7 +203,7 @@ func TestDefaultOptionsAndSortDirectionAscending(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -218,7 +220,7 @@ func TestDefaultOptionsAndSortDirectionDescending(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -235,7 +237,7 @@ func TestDefaultOptionsAndSortDirectionShuffle(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -252,7 +254,7 @@ func TestDefaultOptionsAndSortDirectionRandom(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -269,7 +271,7 @@ func TestDefaultOptionsAndIntervalDeterminantBrightness(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -286,7 +288,7 @@ func TestDefaultOptionsAndIntervalDeterminantHue(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -303,7 +305,7 @@ func TestDefaultOptionsAndIntervalDeterminantSaturation(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -320,7 +322,7 @@ func TestDefaultOptionsAndIntervalDeterminantMask(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -337,7 +339,7 @@ func TestDefaultOptionsAndIntervalDeterminantAbsolute(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -354,7 +356,7 @@ func TestDefaultOptionsAndIntervalDeterminantEdge(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -372,7 +374,7 @@ func TestDefaultOptionsAndLowerIntervalThreshold04UpperIntervalThreshold06(t *te
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -389,7 +391,7 @@ func TestDefaultOptionsAndIntervalMaxLength2(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -407,7 +409,7 @@ func TestDefaultOptionsAndIntervalMaxLength1RandomFactor1(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -424,7 +426,7 @@ func TestDefaultOptionsAndUseMask(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -441,7 +443,7 @@ func TestDefaultOptionsAndOrderHorizontal(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -458,7 +460,7 @@ func TestDefaultOptionsAndOrderVertical(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -475,7 +477,7 @@ func TestDefaultOptionsAndOrderHorizontalVertical(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -492,7 +494,7 @@ func TestDefaultOptionsAndOrderVerticalHorizontal(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -509,7 +511,7 @@ func TestDefaultOptionsAndScale05(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -526,7 +528,7 @@ func TestDefaultOptionsAndBlendingModeNone(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -543,7 +545,7 @@ func TestDefaultOptionsAndBlendingModeLighten(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -560,7 +562,7 @@ func TestDefaultOptionsAndBlendingModeDarken(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -575,7 +577,7 @@ func TestDefaultOptionsAndIntervalPaintingFill(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -590,7 +592,7 @@ func TestDefaultOptionsAndIntervalPaintingGradient(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -605,7 +607,7 @@ func TestDefaultOptionsAndIntervalPaintingRepeat(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
@@ -620,7 +622,7 @@ func TestDefaultOptionsAndIntervalPaintingAverage(t *testing.T) {
 	assert.NotNil(t, sorter)
 	assert.Nil(t, err)
 
-	result, err := sorter.Sort()
+	result, err := sorter.Sort(context.Background())
 
 	assert.NotNil(t, result)
 	assert.Nil(t, err)
