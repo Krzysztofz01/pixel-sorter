@@ -54,6 +54,7 @@ func CreateSorter(img, mask image.Image, logger SorterLogger, options *SorterOpt
 		}
 
 		l.Debugf("Sorter options validation passed. Sorter options: %+v", *options)
+		o = options
 	} else {
 		l.Debugf("Running the sorter with default sorter options.")
 	}

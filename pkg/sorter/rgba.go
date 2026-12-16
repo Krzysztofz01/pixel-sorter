@@ -46,6 +46,7 @@ func CreateSorterRGBA(image, mask *image.RGBA, logger SorterLogger, options *Sor
 		}
 
 		l.Debugf("Sorter options validation passed. Sorter options: %+v", *options)
+		o = options
 	} else {
 		l.Debugf("Running the sorter with default sorter options.")
 	}
