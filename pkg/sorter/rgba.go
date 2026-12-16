@@ -10,6 +10,8 @@ import (
 	"github.com/Krzysztofz01/pixel-sorter/pkg/utils"
 )
 
+var _ SorterRGBA = (*rgbaSorter)(nil)
+
 type rgbaSorter struct {
 	image     *image.RGBA
 	maskImage *image.RGBA
@@ -20,7 +22,7 @@ type rgbaSorter struct {
 
 // Create a new image sorter instance by providing the image to be sorted and optional parameters such as mask image
 // logger instance and custom sorter options. This function will return a new sorter instance or a error.
-func CreateSorterRGBA(image, mask *image.RGBA, logger SorterLogger, options *SorterOptions) (Sorter, error) {
+func CreateSorterRGBA(image, mask *image.RGBA, logger SorterLogger, options *SorterOptions) (SorterRGBA, error) {
 	if image == nil {
 		return nil, fmt.Errorf("sorter: can not create a sorter with the provided nil image")
 	}
@@ -58,6 +60,10 @@ func CreateSorterRGBA(image, mask *image.RGBA, logger SorterLogger, options *Sor
 }
 
 func (sorter *rgbaSorter) Sort(sortContext context.Context) (image.Image, error) {
+	return sorter.SortRGBA(sortContext)
+}
+
+func (sorter *rgbaSorter) SortRGBA(sortContext context.Context) (*image.RGBA, error) {
 	var (
 		srcImageRgba    *image.RGBA
 		srcImageBounds  image.Rectangle
@@ -126,7 +132,7 @@ func (sorter *rgbaSorter) Sort(sortContext context.Context) (image.Image, error)
 		sorter.mask = CreateEmptyMask()
 	}
 
-	dstImageRgba := utils.GetImageCopyRgba(srcImageRgba)
+	dstImageRgba := utils.CopyRGBA(srcImageRgba)
 
 	if err = performSortingCycles(srcImageRgba, dstImageRgba, sorter.mask, sorter.options, ctx); err != nil {
 		return nil, fmt.Errorf("sorter: failed to sort the image: %w", err)

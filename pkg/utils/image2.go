@@ -7,6 +7,7 @@ import (
 	"image/draw"
 	"math"
 	"runtime"
+	"slices"
 	"sync"
 	"unsafe"
 )
@@ -47,6 +48,20 @@ func ToNRGBA(img image.Image) *image.NRGBA {
 	m := image.NewNRGBA(image.Rect(0, 0, r.Dx(), r.Dy()))
 	draw.Draw(m, m.Rect, img, r.Min, draw.Src)
 	return m
+}
+
+// CopyRGBA return a copy of the specified image.
+func CopyRGBA(img *image.RGBA) *image.RGBA {
+	dst := *img
+	dst.Pix = slices.Clone(img.Pix)
+	return &dst
+}
+
+// CopyNRGBA return a copy of the specified image.
+func CopyNRGBA(img *image.NRGBA) *image.NRGBA {
+	dst := *img
+	dst.Pix = slices.Clone(img.Pix)
+	return &dst
 }
 
 // Scale downscales img by factor in (0, 1] using pixel-center aligned

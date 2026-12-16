@@ -148,5 +148,22 @@ type Sorter interface {
 	Sort(ctx context.Context) (image.Image, error)
 }
 
+// Utility used to create a pixel sorted version of a given image working in RGBA color space
+type SorterRGBA interface {
+	// SortRGBA performs the sorting operation and return the sorted version of the image
+	SortRGBA(ctx context.Context) (*image.RGBA, error)
+
+	Sorter
+}
+
+// FIXME: The nrgbaSorter does not implement the interface yet
+// Utility used to create a pixel sorted version of a given image working in NRGBA color space
+type SorterNRGBA interface {
+	// SortNRGBA performs the sorting operation and return the sorted version of the image
+	SortNRGBA(ctx context.Context) (*image.NRGBA, error)
+
+	Sorter
+}
+
 // Error indicating that the sorting has been cancelled using the sorters CancelSort() function.
 var ErrSortingCancellation = errors.New("sorter: sorting operation has been cancelled")

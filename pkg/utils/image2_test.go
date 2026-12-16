@@ -7,6 +7,7 @@ import (
 	"math/rand"
 	"testing"
 
+	"github.com/stretchr/testify/assert"
 	"go.uber.org/goleak"
 )
 
@@ -193,6 +194,22 @@ func TestBlendErrors(t *testing.T) {
 	if _, err := BlendImagesRGBA(a, a, BlendingMode(42)); err == nil {
 		t.Fatal("expected mode error")
 	}
+}
+
+func TestCopyRGBA(t *testing.T) {
+	img := randRGBA(640, 480, 0)
+
+	imgCopy := CopyRGBA(img)
+	assert.Equal(t, img, imgCopy)
+	assert.NotSame(t, img, imgCopy)
+}
+
+func TestCopyNRGBA(t *testing.T) {
+	img := ToNRGBA(randRGBA(640, 480, 0))
+
+	imgCopy := CopyNRGBA(img)
+	assert.Equal(t, img, imgCopy)
+	assert.NotSame(t, img, imgCopy)
 }
 
 func randRGBA(w, h int, seed int64) *image.RGBA {
