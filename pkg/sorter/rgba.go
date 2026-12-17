@@ -93,8 +93,8 @@ func (sorter *rgbaSorter) SortRGBA(sortContext context.Context) (*image.RGBA, er
 
 		sorter.logger.Debugf("Input images scaling took: %s", time.Since(scalingExecTime))
 	} else {
-		srcImageRgba = sorter.image
-		srcImageBounds = sorter.image.Bounds()
+		srcImageRgba = utils.CopyRGBA(sorter.image)
+		srcImageBounds = srcImageRgba.Bounds()
 		maskImage = sorter.maskImage
 	}
 
